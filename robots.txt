@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jo4co754.github.io/sitemap.xml

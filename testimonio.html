@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dejá tu testimonio · Joaquín Marrero</title>
+<meta name="description" content="Formulario para dejar un testimonio sobre una web de Joaquín Marrero.">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="https://jo4co754.github.io/testimonio.html">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<nav class="dock" aria-label="Principal"><a href="index.html">Inicio</a></nav>
+<button type="button" id="motion" aria-pressed="true">Movimiento</button>
+<main id="contenido">
+  <section class="panel" aria-labelledby="t-t">
+    <h1 id="t-t">Dejá tu testimonio</h1>
+    <p class="txt">Gracias por confiar en mí. Escribí cómo fue trabajar juntos. Se abre tu WhatsApp con el mensaje armado y lo revisás antes de enviarlo.</p>
+    <form class="form" data-form data-intro="Hola Joaquín, te dejo mi testimonio y autorizo su publicación en tu sitio." hidden>
+      <label>Nombre<input name="n" data-l="Nombre" required maxlength="60" autocomplete="name"></label>
+      <label>Negocio<input name="t" data-l="Negocio" required maxlength="60"></label>
+      <label>Tu testimonio<textarea name="m" data-l="Testimonio" rows="5" required maxlength="500"></textarea></label>
+      <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="ck"><input type="checkbox" name="ok" required><span>Autorizo que se publiquen mi nombre, el de mi negocio y este testimonio en el sitio de Joaquín Marrero. <a href="legal.html#privacidad">Privacidad</a></span></label>
+      <button class="btn" type="submit">Enviar por WhatsApp</button>
+    </form>
+  </section>
+</main>
+<footer><span>© 2026 Joaquín Marrero · Montevideo, Uruguay</span><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><a href="legal.html#cookies">Cookies</a></footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
