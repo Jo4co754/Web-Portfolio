@@ -5,7 +5,7 @@ const rm = matchMedia('(prefers-reduced-motion: reduce)');
 const btn = $('#motion'), story = $('#dos-mundos'), fig = $('.portrait') || d.body;
 let motion = !rm.matches;
 
-/* El correo se arma acá para no dejarlo escrito en el HTML. */
+/* The email address is assembled here so it is not written out in the HTML. */
 const c = P.contact || {};
 if (c.user && c.host) {
   const m = c.user + '@' + c.host;
@@ -17,11 +17,11 @@ if (/^\d{8,15}$/.test(c.wa || '')) {
 }
 if (P.cv && /^(cv\/|https:\/\/)/.test(P.cv)) { const a = $('#cv'); a.href = P.cv; a.hidden = false; }
 
-/* Formularios: arman un mensaje de WhatsApp; no guardan ni envían datos a ningún servidor. */
+/* Forms: they build a WhatsApp message; they do not store or send data to any server. */
 if (/^\d{8,15}$/.test(c.wa || '')) d.querySelectorAll('form[data-form]').forEach(fm => {
   fm.hidden = false;
   fm.addEventListener('submit', e => {
-    e.preventDefault(); const f = new FormData(fm); if (f.get('web')) return; /* campo trampa */
+    e.preventDefault(); const f = new FormData(fm); if (f.get('web')) return; /* honeypot field */
     const t = [fm.dataset.intro]; fm.querySelectorAll('[data-l]').forEach(i => { const v = (i.dataset.k ? f.getAll(i.dataset.k).join(', ') : String(f.get(i.name) || '')).trim().slice(0, 300); if (v) t.push(i.dataset.l + ': ' + v); });
     const msg = t.join('\n'), url = 'https://wa.me/' + c.wa + '?text=' + encodeURIComponent(msg), out = fm.querySelector('.out');
     if (out) { out.hidden = false; out.querySelector('textarea').value = msg; out.dataset.url = url; out.scrollIntoView({ block: 'nearest' }); return; }
@@ -29,13 +29,13 @@ if (/^\d{8,15}$/.test(c.wa || '')) d.querySelectorAll('form[data-form]').forEach
   });
 });
 
-d.querySelectorAll('.out').forEach(o => { /* vista previa: se puede abrir en WhatsApp o copiar (si es largo, se pega en el chat) */
+d.querySelectorAll('.out').forEach(o => { /* preview: it can be opened in WhatsApp or copied (if it is long, paste it into the chat) */
   const ta = o.querySelector('textarea');
   o.querySelector('[data-abrir]').addEventListener('click', () => window.open(o.dataset.url, '_blank', 'noopener'));
   o.querySelector('[data-copiar]').addEventListener('click', async e => { try { await navigator.clipboard.writeText(ta.value); e.target.textContent = 'Copiado'; } catch (_) { ta.select(); } });
 });
 
-/* Webs y labs: se arman con textContent (nunca innerHTML) y solo con enlaces https. */
+/* Webs and labs: built with textContent (never innerHTML) and only with https links. */
 const el = (t, c, x) => { const e = d.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
 const safe = u => typeof u === 'string' && /^https:\/\//.test(u);
 const link = (t, h) => { const a = el('a', '', t); a.href = h; a.rel = 'noopener noreferrer'; return a; };
@@ -59,7 +59,7 @@ fill('webs', P.webs, w => item(w.nombre, [w.tipo, w.paquete].filter(Boolean).joi
 fill('testimonios', P.testimonios, t => item(t.nombre, t.negocio, '\u201c' + t.texto + '\u201d', '', []));
 fill('labs', P.labs, x => item(x.titulo, [x.ruta, x.fecha].filter(Boolean).join(' · '), x.resumen, (x.herramientas || []).join(', '), [['Ver resumen', x.enlace]]));
 
-/* Sección activa en el menú. */
+/* Active section in the menu. */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   d.querySelectorAll('.dock a').forEach(a => a.removeAttribute('aria-current'));
@@ -67,7 +67,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 d.querySelectorAll('main section[id]').forEach(s => io.observe(s));
 
-/* Retrato en nube de puntos con profundidad (img/retrato.pts): rota con el mouse y con el scroll. */
+/* Portrait as a depth point cloud (img/retrato.pts): it rotates with the mouse and with scrolling. */
 const img = $('#foto'), cv = $('#pts') || d.createElement('canvas'), ctx = cv.getContext('2d');
 let U, V, Z, B, N = 0, BK = [], ry = 0, rx = 0, gx = 0, gy = 0, run = false, seen = true;
 function size() {
@@ -88,12 +88,12 @@ function draw() {
     }
   });
 }
-function tick() { /* el giro llega con retraso hacia el destino, no pegado al mouse */
+function tick() { /* the rotation eases toward the target with a lag, rather than sticking to the mouse */
   if (!N) return;
   if (!motion) { ry = rx = 0; draw(); run = false; return; }
   const ty = gx * .5 + Math.min(1, scrollY / innerHeight) * .25, tx = gy * .16;
   ry += (ty - ry) * .08; rx += (tx - rx) * .08; draw();
-  fig.style.setProperty('--po', Math.max(0, 1 - Math.hypot(ry, rx) / .1).toFixed(2)); /* la foto se funde al girar: queda solo la nube con relieve */
+  fig.style.setProperty('--po', Math.max(0, 1 - Math.hypot(ry, rx) / .1).toFixed(2)); /* the photo fades out while rotating, leaving only the point cloud with relief */
   if (seen && (Math.abs(ty - ry) > .002 || Math.abs(tx - rx) > .002)) requestAnimationFrame(tick); else run = false;
 }
 function kick() { if (!run && N) { run = true; requestAnimationFrame(tick); } }
@@ -102,12 +102,12 @@ function kick() { if (!run && N) { run = true; requestAnimationFrame(tick); } }
   U = new Uint16Array(buf, 4, N); V = new Uint16Array(buf, 4 + 2 * N, N); Z = new Uint8Array(buf, 4 + 4 * N, N); B = new Uint8Array(buf, 4 + 5 * N, N);
   let s0 = 0; [[45,'rgba(80,130,205,.45)',.9],[95,'rgba(105,160,230,.62)',1.1],[145,'rgba(142,197,255,.8)',1.4],[195,'rgba(195,228,255,.93)',1.7],[256,'rgba(238,248,255,1)',2]].forEach(([t, col, sz]) => { let e = s0; while (e < N && B[e] < t) e++; BK.push([s0, e, col, sz]); s0 = e; });
   r.classList.add('has-pts'); size(); draw(); kick();
-}).catch(() => { /* sin servidor (file://) queda la foto normal */ });
+}).catch(() => { /* without a server (file://), the regular photo stays */ });
 addEventListener('pointermove', e => { if (!motion || e.pointerType === 'touch') return; gx = e.clientX / innerWidth - .5; gy = e.clientY / innerHeight - .5; kick(); }, { passive: true });
 new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) kick(); }).observe(fig);
 addEventListener('resize', () => { if (N) { size(); draw(); } });
 
-/* Scroll: avance de la historia y leve desplazamiento del retrato. */
+/* Scroll: story progression and a slight shift of the portrait. */
 let raf = 0;
 function onScroll() {
   raf = 0; if (!motion) return;
@@ -128,7 +128,7 @@ function setMotion(on) {
 }
 btn.addEventListener('click', () => setMotion(!motion));
 rm.addEventListener('change', e => setMotion(!e.matches));
-/* Aparición al bajar (solo con movimiento activo). */
+/* Reveal on scroll down (only with motion enabled). */
 const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 d.querySelectorAll('.panel > h2, .panel > p, .panel > .rows > li, .panel .faq details, .panel > details, .panel > .form').forEach((e, i) => { e.classList.add('rv'); e.style.setProperty('--d', (i % 4) * 70 + 'ms'); ro.observe(e); });
 d.querySelectorAll('.story').forEach(s => { s.style.setProperty('--n', s.dataset.n || 3); s.style.setProperty('--v', s.dataset.v || 70); });

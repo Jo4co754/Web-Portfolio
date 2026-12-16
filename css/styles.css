@@ -10,7 +10,7 @@ section{max-width:68rem;margin:0 auto;padding:5rem 1.25rem;scroll-margin-top:1re
 h2{font-size:clamp(1.8rem,5vw,3rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 1.5rem}
 .txt{max-width:40rem}.txt p,p.txt{margin:0 0 1rem}
 
-/* inicio */
+/* home */
 .hero{min-height:100svh;display:grid;align-items:center;gap:1.5rem 3rem;padding-top:2rem}
 @media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr}}
 h1{font-size:clamp(2.9rem,9vw,6rem);line-height:.95;letter-spacing:-.035em;margin:0 0 .9rem;font-weight:700}
@@ -37,7 +37,7 @@ h1{font-size:clamp(2.9rem,9vw,6rem);line-height:.95;letter-spacing:-.035em;margi
 .dock button[aria-pressed=true]::before{content:"";width:.5rem;height:.5rem;margin-right:.45rem;border-radius:50%;background:var(--ac)}
 @media(hover:hover) and (pointer:fine){.dock a:hover,.dock button:hover{color:var(--tx)}}
 
-/* listas */
+/* lists */
 .rows{list-style:none;margin:0;padding:0}
 .rows li{display:grid;gap:.3rem 2rem;padding:1.1rem 0;border-top:1px solid var(--ln)}
 @media(min-width:700px){.rows li{grid-template-columns:1fr 1fr}}
@@ -47,7 +47,7 @@ h1{font-size:clamp(2.9rem,9vw,6rem);line-height:.95;letter-spacing:-.035em;margi
 .rows img{width:100%;height:auto;border-radius:.5rem;margin-top:.75rem}
 .grp h3{font-size:1rem;margin:2.2rem 0 .4rem;color:var(--ac)}
 
-/* historia con scroll */
+/* scroll-driven story */
 .story{max-width:none;padding:0}
 .stage{max-width:68rem;margin:0 auto;padding:5rem 1.25rem;display:grid;gap:2rem}
 @media(min-width:820px){.stage{grid-template-columns:1fr 1fr;align-items:center}}

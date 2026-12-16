@@ -1,13 +1,13 @@
-/* Acá cargás lo que va cambiando. Una sección aparece sola cuando tiene al menos un elemento. */
+/* Add the content that changes over time here. A section appears automatically once it has at least one item. */
 window.PORTFOLIO = {
-  contact: { user: 'Joacomarre', host: 'gmail.com', wa: '59892727427' }, // cuando tengas un correo más formal, cambialo acá
-  cv: '', // por ejemplo 'cv/Joaquin-Marrero-CV.pdf'; si queda vacío, el botón no aparece
+  contact: { user: 'Joacomarre', host: 'gmail.com', wa: '59892727427' }, // when you have a more formal email address, change it here
+  cv: '', // for example 'cv/Joaquin-Marrero-CV.pdf'; if left empty, the button does not appear
 
-  // { nombre, tipo, paquete, resumen, stack: ['HTML','CSS'], demo: 'https://...', repo: 'https://...', imagen: 'img/captura.webp', alt: 'Qué se ve' }
+  // { nombre, tipo, paquete, resumen, stack: ['HTML','CSS'], demo: 'https://...', repo: 'https://...', imagen: 'img/captura.webp', alt: 'What is shown' }
   webs: [],
 
-  // { titulo, ruta, fecha, herramientas: ['Wireshark'], resumen, enlace: 'https://...' }  (sin flags ni respuestas)
-  // { nombre, negocio, texto }  (solo con permiso del cliente; se pueden pedir en testimonio.html)
+  // { titulo, ruta, fecha, herramientas: ['Wireshark'], resumen, enlace: 'https://...' }  (no flags or answers)
+  // { nombre, negocio, texto }  (only with the client's permission; they can be requested via testimonio.html)
   testimonios: [],
 
   labs: []
