@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dejá tu testimonio · Joaquín Marrero</title>
-<meta name="description" content="Formulario para dejar un testimonio sobre una web de Joaquín Marrero.">
+<title>Dejar reseña · Joaquín Marrero</title>
+<meta name="description" content="Formulario para compartir una reseña sobre una web desarrollada por Joaquín Marrero.">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
@@ -12,23 +12,67 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<nav class="dock" aria-label="Principal"><a href="index.html">Inicio</a></nav>
-<button type="button" id="motion" aria-pressed="true">Movimiento</button>
+<nav class="dock" aria-label="Principal"><a href="index.html">Inicio</a><button type="button" id="motion" aria-pressed="true">Movimiento</button></nav>
 <main id="contenido">
   <section class="panel" aria-labelledby="t-t">
-    <h1 id="t-t">Dejá tu testimonio</h1>
-    <p class="txt">Gracias por confiar en mí. Escribí cómo fue trabajar juntos. Se abre tu WhatsApp con el mensaje armado y lo revisás antes de enviarlo.</p>
-    <form class="form" data-form data-intro="Hola Joaquín, te dejo mi testimonio y autorizo su publicación en tu sitio." hidden>
-      <label>Nombre<input name="n" data-l="Nombre" required maxlength="60" autocomplete="name"></label>
-      <label>Negocio<input name="t" data-l="Negocio" required maxlength="60"></label>
-      <label>Tu testimonio<textarea name="m" data-l="Testimonio" rows="5" required maxlength="500"></textarea></label>
-      <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="ck"><input type="checkbox" name="ok" required><span>Autorizo que se publiquen mi nombre, el de mi negocio y este testimonio en el sitio de Joaquín Marrero. <a href="legal.html#privacidad">Privacidad</a></span></label>
-      <button class="btn" type="submit">Enviar por WhatsApp</button>
+    <h1 id="t-t">Compartí tu reseña</h1>
+    <p class="txt">Gracias por tu confianza. Contá brevemente cómo fue el proceso y el resultado de tu web; al finalizar se prepara tu mensaje en WhatsApp para que lo revises antes de enviarlo.</p>
+
+    <form id="resena-form" class="form" data-form data-stepper data-intro="Hola Joaquín, te dejo mi reseña y autorizo su publicación en tu portfolio." hidden novalidate>
+      <div class="form-progress" id="pf-progress" hidden>
+        <p class="form-progress-text" id="pf-progress-text">Paso 1 de 4</p>
+        <div class="form-progress-bar" aria-hidden="true"><span id="pf-progress-fill"></span></div>
+      </div>
+
+      <fieldset class="form-step" data-step="1">
+        <legend>¿Cómo te llamás?</legend>
+        <label><span class="sr-only">Nombre</span><input id="pf-nombre" name="n" data-l="Nombre" required minlength="2" maxlength="60" autocomplete="name" placeholder="Ej. Valentina Suárez"></label>
+      </fieldset>
+
+      <fieldset class="form-step" data-step="2">
+        <legend>¿Qué plan hicimos para tu negocio?</legend>
+        <div class="option-grid">
+          <label class="option"><input type="radio" name="p" value="Plan Básico"><span>Plan Básico</span></label>
+          <label class="option"><input type="radio" name="p" value="Plan Completo"><span>Plan Completo</span></label>
+          <label class="option"><input type="radio" name="p" value="Plan Plus"><span>Plan Plus</span></label>
+          <label class="option"><input type="radio" name="p" value="Otro trabajo"><span>Otro trabajo</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-step" data-step="3">
+        <legend>¿Cuál es el nombre de tu negocio o proyecto?</legend>
+        <label><span class="sr-only">Negocio o proyecto</span><input id="pf-rubro" name="t" data-l="Negocio" required minlength="2" maxlength="60" placeholder="Ej. Coqui Salón, Brasa Sur…"></label>
+      </fieldset>
+
+      <fieldset class="form-step" data-step="4">
+        <legend>Escribí tu reseña y confirmá</legend>
+        <label><span class="sr-only">Tu reseña</span><textarea id="pf-msg" name="m" data-l="Reseña" rows="4" required minlength="10" maxlength="500" placeholder="¿Qué te pareció la atención, los tiempos y el resultado final?"></textarea></label>
+        <ul class="form-summary" id="pf-summary" aria-label="Resumen de tu reseña"></ul>
+        <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="ck"><input id="pf-ok" type="checkbox" name="ok" required><span>Autorizo que se publiquen mi nombre, el de mi negocio y esta reseña en el portfolio de Joaquín Marrero. <a href="legal.html#privacidad">Privacidad</a></span></label>
+      </fieldset>
+
+      <p class="form-feedback" id="pf-feedback" role="status" aria-live="polite"></p>
+
+      <div class="form-nav">
+        <button class="btn ghost" type="button" id="pf-back" hidden>Atrás</button>
+        <button class="btn" type="button" id="pf-next">Siguiente</button>
+        <button class="btn" type="submit" id="pf-submit">Preparar reseña en WhatsApp</button>
+      </div>
     </form>
+
+    <div class="out" id="pf-resultado" hidden role="status" aria-live="polite">
+      <p class="out-kicker">Reseña lista para enviar</p>
+      <textarea readonly rows="4" aria-label="Mensaje preparado para WhatsApp"></textarea>
+      <div class="row">
+        <button type="button" class="btn" data-abrir>Abrir WhatsApp</button>
+        <button type="button" class="btn ghost" data-copiar>Copiar texto</button>
+        <button type="button" class="btn ghost" id="pf-editar">Modificar</button>
+      </div>
+    </div>
   </section>
 </main>
-<footer><span>© 2026 Joaquín Marrero · Montevideo, Uruguay</span><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><a href="legal.html#cookies">Cookies</a></footer>
+<footer><span>© 2026 Joaquín Marrero · Montevideo, Uruguay</span><a href="index.html">Inicio</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><a href="legal.html#cookies">Cookies</a></footer>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>

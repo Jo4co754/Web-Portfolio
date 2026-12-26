@@ -12,24 +12,23 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<nav class="dock" aria-label="Principal"><a href="index.html">Inicio</a><a href="#dos-mundos">Cómo trabaja un SOC</a><a href="#labs" hidden>Labs y rooms</a></nav>
-<button type="button" id="motion" aria-pressed="true">Movimiento</button>
+<nav class="dock" aria-label="Principal"><a href="index.html">Inicio</a><a href="#dos-mundos">Cómo trabaja un SOC</a><a href="#labs" hidden>Labs y rooms</a><button type="button" id="motion" aria-pressed="true">Movimiento</button></nav>
 <main id="contenido">
   <section class="panel" aria-labelledby="t-c1">
-    <h1 id="t-c1">Mi formación en ciberseguridad</h1>
-    <p class="txt">Me formo para trabajar como Analista SOC, con foco en Blue Team: leer registros, detectar lo raro y decidir qué escalar. Estoy empezando. Acá voy a ir sumando mis laboratorios y rooms, cada uno documentado con su evidencia y un resumen en GitHub.</p>
+    <h1 id="t-c1">Formación en ciberseguridad</h1>
+    <p class="txt">Me formo para desempeñarme como Analista SOC N1, con foco en Blue Team: análisis de registros, detección de anomalías y criterios de escalamiento. En esta sección documento laboratorios y prácticas técnicas con evidencia reproducible en GitHub.</p>
     <p class="links"><a class="btn" href="https://github.com/Jo4co754" rel="noopener noreferrer">Ver mi GitHub</a><a class="btn ghost" href="index.html">Volver al inicio</a></p>
   </section>
 
-  <section id="dos-mundos" class="story" data-v="70" aria-labelledby="t-dm">
+  <section id="dos-mundos" class="story" data-n="3" data-v="70" aria-labelledby="t-dm">
     <div class="stage">
       <div>
-        <h2 id="t-dm">Leer registros, construir webs</h2>
-        <p class="note">Ejemplo ilustrativo con direcciones de documentación. No es un incidente real.</p>
+        <h2 id="t-dm">Análisis de registros y seguridad web</h2>
+        <p class="note">Ejemplo ilustrativo con direcciones de documentación (RFC 5737). No corresponde a un incidente real.</p>
         <pre class="log" aria-label="Registro de ejemplo"><span data-s="0">09:14:02 sshd  Failed password for admin from 203.0.113.45</span><span data-s="0">09:14:03 sshd  Failed password for admin from 203.0.113.45</span><span data-s="0">09:14:04 sshd  Failed password for root  from 203.0.113.45</span><span data-s="0">09:14:05 sshd  Failed password for root  from 203.0.113.45</span><span data-s="1">09:14:09 alert 4 intentos fallidos en 3 s desde 203.0.113.45</span><span data-s="2">09:14:12 fw    203.0.113.45 bloqueada (regla de ejemplo)</span></pre>
-        <p class="cap" data-s="0">Un SOC empieza leyendo registros: cuatro intentos fallidos seguidos desde la misma dirección.</p>
-        <p class="cap" data-s="1">Después hay que decidir si es ruido o un ataque. Acá se arma la alerta.</p>
-        <p class="cap" data-s="2">Las webs que construyo siguen la misma regla: nada de claves en el código, ningún dato de más y cabeceras de seguridad.</p>
+        <p class="cap" data-s="0">Un análisis SOC comienza inspeccionando eventos: cuatro intentos fallidos consecutivos desde el mismo origen.</p>
+        <p class="cap" data-s="1">Luego corresponde correlacionar y distinguir ruido de un intento real de intrusión para generar la alerta.</p>
+        <p class="cap" data-s="2">Aplico el mismo criterio defensivo en desarrollo web: cero credenciales expuestas, mínima superficie de ataque y cabeceras de seguridad activas.</p>
       </div>
       <div class="wire" aria-hidden="true">
         <i class="w1" data-s="0"></i>
@@ -47,7 +46,7 @@
     <ul class="rows"></ul>
   </section>
 </main>
-<footer><span>© 2026 Joaquín Marrero · Montevideo, Uruguay</span><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><a href="legal.html#cookies">Cookies</a></footer>
+<footer><span>© 2026 Joaquín Marrero · Montevideo, Uruguay</span><a href="testimonio.html">Dejar reseña</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#terminos">Términos</a><a href="legal.html#cookies">Cookies</a></footer>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>

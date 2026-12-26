@@ -1,13 +1,13 @@
 # Joaquín Marrero
 
-> Aspirante a Analista SOC N1 y desarrollador web de Montevideo, Uruguay. Hace webs estáticas para negocios locales y se forma en ciberseguridad con foco en Blue Team.
+> Aspirante a Analista SOC N1 y desarrollador web en Montevideo, Uruguay. Desarrolla sitios web estáticos de alto rendimiento para negocios locales y se forma en ciberseguridad con foco en Blue Team.
 
 - Sitio: https://jo4co754.github.io/
 - LinkedIn: https://www.linkedin.com/in/joaquinmarrero
 - GitHub: https://github.com/Jo4co754
-- Formación en curso: Pixel Program (UTEC), ciberseguridad, datos y redes.
-- Servicios: webs estáticas en tres paquetes (Básico, Completo y Plus) para negocios locales de Uruguay.
+- Formación en curso: Pixel Program (UTEC), ciberseguridad (Blue Team), datos y redes.
+- Servicios: sitios web estáticos en tres planes (Básico, Completo y Plus) para negocios locales de Uruguay.
 - Páginas legales: https://jo4co754.github.io/legal.html
-- Precios orientativos en USD: Básico 100–150 (3 a 5 días hábiles), Completo 180–250 (5 a 8), Plus 300–500 (7 a 11). Se ajustan al tipo de negocio.
+- Valores orientativos en USD: Básico 100–150 (3 a 5 días hábiles), Completo 180–250 (5 a 8), Plus 300–500 (7 a 11). Se ajustan al alcance del proyecto.
 - Ciberseguridad: https://jo4co754.github.io/ciberseguridad.html
-- Mantenimiento mensual opcional (USD): Básico 10–15, Completo 15–25, Plus 25–40. Cambios: pequeño 8–15, mediano 20–40, sección nueva 30–60.
+- Mantenimiento mensual opcional (USD): Básico 10–15, Completo 15–25, Plus 25–40. Ajustes puntuales 8–15, modificaciones intermedias 20–40, sección nueva 30–60.
